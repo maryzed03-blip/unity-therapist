@@ -1,0 +1,5 @@
+export const categories=[['referral','Παραπομπές'],['athens','Χρήση χώρου Αθήνας'],['thessaloniki','Χρήση χώρου Θεσσαλονίκης'],['other','Λοιπά']];
+export const cents=n=>Math.round(Number(n)*100);
+export function balances(rows,payments){const due=rows.reduce((s,r)=>s+cents(r.referral)+cents(r.athens)+cents(r.thessaloniki)+cents(r.other),0);const confirmed=payments.filter(p=>p.status==='confirmed').reduce((s,p)=>s+p.cents,0);const pending=payments.filter(p=>p.status==='pending').reduce((s,p)=>s+p.cents,0);return {due,confirmed,pending,balance:due-confirmed};}
+export function declarePayment({amount,date,method,memo},id){const n=cents(amount);if(!Number.isSafeInteger(n)||n<=0||!/^\d{4}-\d{2}-\d{2}$/.test(date)||!['bank','cash','other'].includes(method))throw Error('Ελέγξτε τα στοιχεία καταβολής.');return {id,cents:n,date,method,memo,status:'pending'};}
+export function reviewPayment(p,status,reason=''){if(p.status!=='pending'||!['confirmed','rejected'].includes(status))throw Error('Η δήλωση έχει ήδη εξεταστεί.');if(status==='rejected'&&!reason.trim())throw Error('Απαιτείται αιτιολογία.');return {...p,status,reason,reviewedAt:new Date().toISOString()};}

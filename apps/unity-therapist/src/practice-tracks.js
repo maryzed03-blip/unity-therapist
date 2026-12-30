@@ -1,0 +1,5 @@
+export const trackLabels={sepsyg:'Σ.Ε.ΨΥ.G.',counselling:'Συμβουλευτική'};
+export const trackName=k=>trackLabels[k]||'Χωρίς ταξινόμηση';
+export const allowedTracks=config=>Object.keys(trackLabels).filter(k=>config[k]?.enabled);
+export function checkTrack(config,track,supervisor,previous){if(!allowedTracks(config).includes(track))throw Error('Επιλέξτε το εγκεκριμένο πρόγραμμα της συνεδρίας.');if(supervisor&&!config[track].supervisors.includes(supervisor)&&!(previous?.track===track&&previous.supervisor===supervisor))throw Error('Επιλέξτε επόπτη του συγκεκριμένου προγράμματος.');return {track,supervisor};}
+export function trackTotals(sessions,config){const out={sepsyg:0,counselling:0,unclassified:0};const seen=new Set();for(const s of sessions){if(seen.has(s.id)||s.status!=='done'||s.record?.practice!==true)continue;const n=Number(s.record.minutes);if(!Number.isFinite(n)||n<=0)continue;seen.add(s.id);const k=Object.hasOwn(trackLabels,s.record.track)?s.record.track:'unclassified';out[k]+=n;}return out;}
