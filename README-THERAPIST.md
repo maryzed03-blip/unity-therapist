@@ -164,3 +164,6 @@ Synthetic Secretariat programme assignments. Explicit session track and supervis
 
 ## v0.2.10
 Κάρτες βιβλιοθήκης και κοινό UI mini-course. Συνθετικά δεδομένα μόνο. Η πραγματική κοινή βάση, δικαιώματα, συγχρονισμός και ασφαλής αποθήκευση αρχείων εκκρεμούν.
+
+## 0.2.17
+Μοναδικό πλαίσιο βοήθειας «i», χωρίς διπλό προεπιλεγμένο tooltip του browser.
