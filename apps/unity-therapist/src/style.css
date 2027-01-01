@@ -158,3 +158,64 @@ dialog.unity-exercise-edit-modal{width:min(980px,96vw)!important;max-width:96vw!
 .library-new.unread,.client-notice.library-new.unread{background:#e8f3ff!important;color:#165c9a!important;border-left:3px solid #377fbc!important}.unity-new-label{display:inline-block;background:#dbeeff;color:#185e9b;font-size:11px;font-weight:700;padding:3px 7px;border-radius:4px;margin-left:6px}.unity-network-row{display:flex;align-items:center;gap:12px;padding:12px;border-bottom:1px solid #dbe5e0;flex-wrap:wrap}.unity-network-row>div{flex:1;min-width:180px}.unity-network-row small{display:block}.unity-network{margin:20px 0}.unity-share-summary{margin:10px 0 0}
 
 h1 .unity-tooltip,h2 .unity-tooltip,h3 .unity-tooltip,h4 .unity-tooltip{left:0;right:auto}
+
+/* Practice — two matching cards, one column on narrow displays. */
+.practice-breakdown-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0}
+.practice-breakdown-card{min-width:0;border:1px solid #d6e0d9;border-radius:10px;background:white;overflow:hidden;padding:0}
+.practice-breakdown-card>header{padding:16px 18px;background:#e4ece6;border-bottom:1px solid #c9d9cf;color:#244b3b}
+.practice-breakdown-card.group>header{background:#eee9f2;border-color:#ddd2e6;color:#56436a}
+.practice-breakdown-card>header h2{font-size:15px;margin:0 0 7px;font-weight:700}
+.practice-breakdown-card>header strong{font-size:25px;line-height:1.2}
+.practice-breakdown-section{margin:0;padding:14px 18px;border-bottom:1px solid #e6ebe7}
+.practice-breakdown-section:last-child{border-bottom:0}
+.practice-breakdown-section h3{margin:0 0 9px;font-size:13px;font-weight:750;color:#526058}
+.practice-breakdown-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:5px 0;font-size:14px}
+.practice-breakdown-row strong{white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:720px){.practice-breakdown-grid{grid-template-columns:minmax(0,1fr);gap:12px}.practice-breakdown-card>header,.practice-breakdown-section{padding:13px 15px}.practice-breakdown-row{font-size:14px}.practice-summary{padding:12px}.practice-summary .controls{flex-wrap:wrap}}
+@media print{.practice-breakdown-grid{display:block}.practice-breakdown-card{break-inside:avoid;margin-bottom:10px}}
+
+.room-home-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.room-week-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;margin:14px 0}
+.room-day-card{border:1px solid #dfe7e2;border-radius:8px;padding:8px;min-width:0;background:#f8faf8}
+.room-day-card>h3{font-size:13px;font-weight:700;margin-bottom:12px}
+.room-day-card>button{width:100%;padding:8px 4px;white-space:normal}
+.room-day-card>p{font-size:12px;min-height:44px}
+.room-event{display:grid;gap:4px;padding:9px 5px;margin:6px 0;border-radius:5px;font-size:12px;background:#eeeae6;border-left:3px solid #967e6e}
+.room-event.mine{background:#e5eee8;border-left-color:#3b755c}
+.room-event strong{font-variant-numeric:tabular-nums}.room-event small{font-size:11px}
+.room-day-tabs{display:none}
+@media(max-width:1100px){.room-week-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:720px){.room-day-tabs{display:flex;gap:6px;max-width:100%;overflow-x:auto;padding:6px 0}.room-day-tabs button{flex:none}.room-week-grid{display:block}.room-day-card:not(.selected){display:none}.room-day-card{padding:12px}.room-event{padding:10px;font-size:14px}.room-event small{font-size:13px}.room-day-card>p{min-height:0}}
+
+/* Compact mobile-first navigation, touch controls and local content scrolling. */
+.mobile-menu-toggle{display:none}
+@media(max-width:720px){
+ .layout,.layout.has-right{display:block;min-width:0}
+ .layout>aside:not(.right){position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 10px;height:auto;min-height:0;padding:12px 14px;border:0;border-bottom:1px solid #dfe6e1;background:white}
+ .layout>aside:not(.right) .brand{margin:0;grid-column:1;grid-row:1;font-size:21px}
+ .layout>aside:not(.right)>small,.layout>aside:not(.right)>.product{grid-column:1;grid-row:2;margin:0;font-size:11px}
+ .layout>aside>.mobile-menu-toggle{grid-row:1/span 2;grid-column:2;display:flex;align-items:center;justify-content:center;min-height:44px;min-width:75px;border:1px solid #c9d8ce;border-radius:8px;color:#234d3d;background:#edf3ee;font-size:14px;font-weight:650}
+ .layout>aside:not(.right)>nav{grid-column:1/-1;display:none;margin:5px 0 0;padding:4px 0;max-height:60dvh;overflow-y:auto}
+ .layout>aside:not(.right).mobile-nav-open>nav{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+ .layout>aside:not(.right)>nav button,.layout>aside:not(.right)>nav a{min-height:44px;white-space:normal;text-align:left;font-size:14px;max-width:100%}
+ .layout>aside:not(.right)>nav .navlabel{margin-top:8px}
+ .layout>aside:not(.right)>.sidefoot,.layout>aside:not(.right)>footer{display:none}
+ main{min-width:0;max-width:100%;padding:12px!important}
+ .top,.heading,main>header,.controls{flex-wrap:wrap;gap:8px;min-width:0}
+ .panel,.cards,.card,.docgrid,.formgrid{min-width:0;max-width:100%}
+ .formgrid,.docgrid{grid-template-columns:minmax(0,1fr)}
+ h1{font-size:clamp(22px,6vw,27px);overflow-wrap:anywhere}
+ h2,h3{overflow-wrap:anywhere}
+ input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px;max-width:100%;min-width:0}
+ button:not(.event):not(.day):not(.info-button):not(.info-dot):not(.help-icon){min-height:44px}
+ .controls>button,.modalfoot>button{max-width:100%;white-space:normal}
+ .right.session-right{position:static;width:auto;max-width:100%;min-width:0;height:auto;margin:8px 12px;overflow:visible}
+ .panel-resizer{display:none!important}
+ dialog{max-width:calc(100vw - 12px)!important;width:min(100%,calc(100vw - 12px))!important;max-height:94dvh!important;padding:12px;overflow:auto}
+ dialog .modalfoot{flex-wrap:wrap}
+ .table-wrap,.table-scroll,.finance-table-wrap,.scroll-table,.tablewrap{max-width:100%;overflow-x:auto}
+ .panel:has(>table){overflow-x:auto}
+ .calendar .day{min-width:0}
+ .calendar .event{overflow-wrap:anywhere}
+}
+@media print{.mobile-menu-toggle{display:none!important}}
